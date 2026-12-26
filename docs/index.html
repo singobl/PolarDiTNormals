@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#08090d">
+  <title>PolarDiTNormals | Shape from Polarization</title>
+  <meta name="description" content="Shape from Polarization via Physics-Guided Pixel-Space Flow Matching. Explore surface normals from four polarization measurements across six datasets.">
+  <meta property="og:title" content="PolarDiTNormals">
+  <meta property="og:description" content="Shape from Polarization via Physics-Guided Pixel-Space Flow Matching">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://singobl.github.io/PolarDiTNormals/assets/share.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="PolarDiTNormals with rotating normals rendered from multiple views of Black Loong, Hedgehog and Lying Rabbit">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="./assets/mark.svg">
+  <link rel="stylesheet" href="./style.css">
+  <script src="./examples.js" defer></script>
+  <script src="./page.js" defer></script>
+</head>
+<body>
+  <svg class="sprite" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="up-right" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></symbol>
+    <symbol id="play" viewBox="0 0 24 24"><path d="M6 3.7 20 12 6 20.3Z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="pause" viewBox="0 0 24 24"><path d="M6 4h4v16H6zm8 0h4v16h-4z" stroke="none" fill="currentColor"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+    <symbol id="expand" viewBox="0 0 24 24"><path d="M4 10V4h6M14 4h6v6M20 14v6h-6M10 20H4v-6"/></symbol>
+    <symbol id="shrink" viewBox="0 0 24 24"><path d="M4 10h6V4m4 0v6h6M20 14h-6v6m-4 0v-6H4"/></symbol>
+    <symbol id="gh" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 .9a11.3 11.3 0 0 0-3.57 22c.57.1.77-.24.77-.54v-2.13c-3.15.67-3.81-1.33-3.81-1.33-.52-1.31-1.26-1.66-1.26-1.66-1.02-.69.08-.68.08-.68 1.14.08 1.73 1.16 1.73 1.16 1.01 1.73 2.64 1.23 3.29.94.1-.73.4-1.23.72-1.51-2.51-.29-5.15-1.26-5.15-5.59 0-1.24.44-2.25 1.16-3.04-.11-.29-.5-1.44.11-3 0 0 .95-.31 3.11 1.16a10.7 10.7 0 0 1 5.65 0c2.16-1.47 3.11-1.16 3.11-1.16.62 1.56.23 2.71.12 3a4.35 4.35 0 0 1 1.16 3.04c0 4.35-2.65 5.3-5.17 5.58.41.35.77 1.04.77 2.1v3.12c0 .3.2.65.78.54A11.3 11.3 0 0 0 12 .9Z"/></symbol>
+  </svg>
+  <a class="skip" href="#gallery">Skip to single-view results</a>
+  <header class="nav">
+    <div class="nav-inner">
+      <a class="brand" href="#overview"><img src="./assets/mark.svg" width="34" height="34" alt="">PolarDiTNormals</a>
+      <nav aria-label="Main navigation">
+        <a href="#overview" aria-current="location">Overview</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#comparisons">Comparisons</a>
+        <a href="#benchmarks">Benchmarks</a>
+      </nav>
+      <a class="github" href="https://github.com/singobl/PolarDiTNormals"><svg><use href="#gh"/></svg>GitHub<svg><use href="#up-right"/></svg></a>
+    </div>
+  </header>
+
+  <main>
+    <section id="overview" aria-labelledby="paper">
+      <div class="intro">
+        <h1 id="paper">Polar<span>DiT</span>Normals</h1>
+        <p class="subtitle">Shape from Polarization via <span>Physics-Guided</span> Pixel-Space Flow Matching</p>
+        <div class="authors">
+          <a href="https://orcid.org/0009-0004-7031-2883">Baolin Wang</a><i></i>
+          <a href="https://orcid.org/0000-0001-5519-9561">Jipeng Huang</a><i></i>
+          <a href="https://orcid.org/0000-0001-6434-1048">Cheng Zhou</a>
+        </div>
+        <p class="affiliation">School of Physics, Northeast Normal University</p>
+      </div>
+      <figure class="viewer" id="viewer">
+        <div class="stage">
+          <button class="subject-prev" aria-label="Previous object"><svg><use href="#arrow"/></svg></button>
+          <button class="subject-next" aria-label="Next object"><svg><use href="#arrow"/></svg></button>
+          <div class="pedestals" aria-hidden="true"><div></div><div></div><div></div></div>
+          <video id="rotation" preload="auto" muted loop playsinline poster="./assets/poster.webp" aria-label="Rotating normal maps on fixed surfaces of a dragon, a hedgehog and a rabbit" aria-describedby="render-note">
+            <source src="./assets/turntable.mp4" type="video/mp4">
+          </video>
+          <img class="fallback" src="./assets/poster.webp" hidden alt="Normal maps of the three objects">
+        </div>
+        <div class="object-names" aria-label="Select a subject to open its single-view result">
+          <button data-object="black-loong">Black Loong <small>PISR</small></button>
+          <button data-object="hedgehog" class="current">Hedgehog <small>NeRSP</small></button>
+          <button data-object="lying-rabbit">Lying Rabbit <small>PISR</small></button>
+        </div>
+        <div class="transport">
+          <button id="toggle" class="round" aria-label="Play rotation"><svg><use href="#play"/></svg></button>
+          <label class="timeline">
+            <input type="range" id="angle" min="0" max="359" step="1" value="0" aria-label="Turntable angle">
+          </label>
+          <output id="degrees" for="angle">0°</output>
+          <button id="zoom" aria-label="Expand turntable"><svg><use href="#expand"/></svg></button>
+        </div>
+        <figcaption id="render-note">Turntable renders from fused multi-view predictions. <button id="details">How were these made?</button></figcaption>
+        <noscript><p>View the <a href="./assets/turntable.webp">animated turntable</a> or enable JavaScript to explore individual results.</p></noscript>
+      </figure>
+    </section>
+
+    <section id="gallery" aria-labelledby="gallery-title">
+      <div class="wrap">
+        <p class="eyebrow">Result gallery</p>
+        <div class="heading">
+          <h2 id="gallery-title">Single-view predictions</h2>
+          <p>PolarDiTNormals combines images captured at 0°, 45°, 90° and 135° with polarization cues to estimate a surface normal at each pixel. Drag the divider to compare the intensity preview with the prediction.</p>
+        </div>
+        <div id="datasets" class="pills" role="group" aria-label="Choose a dataset"></div>
+        <div class="workspace">
+          <div class="comparison">
+            <div id="pair" class="pair">
+              <img id="estimate" alt="" draggable="false">
+              <img id="intensity" alt="" draggable="false">
+              <span class="left-tag">Input preview</span><span class="right-tag">Prediction</span>
+              <span class="divider" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="m12 11-5 5 5 5m8-10 5 5-5 5"/></svg></span>
+              <input id="reveal" type="range" min="0" max="100" value="46" aria-label="Reveal input on the left and prediction on the right">
+            </div>
+            <div class="modes" role="group" aria-label="Choose an image view">
+              <button data-mode="input">Input</button><button data-mode="split" aria-pressed="true">Compare</button><button data-mode="output">Prediction</button>
+            </div>
+          </div>
+          <aside class="sample-detail">
+            <p class="eyebrow" id="sample-set"></p>
+            <h3 id="sample-title" aria-live="polite"></h3>
+            <div id="thumbs" role="group" aria-label="Choose an example"></div>
+            <dl class="readout">
+              <div><dt>Mean error</dt><dd id="mean"></dd></div>
+              <div><dt>Below 11.25°</dt><dd id="accuracy"></dd></div>
+            </dl>
+            <p id="sample-note"></p>
+            <p class="meta">PolarDiTNormals-H · 3 inference steps<br>Scores use the valid pixels of this image.</p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section id="comparisons" aria-labelledby="compare-title">
+      <div class="wrap">
+        <p class="eyebrow">Selected examples</p>
+        <div class="heading">
+          <h2 id="compare-title">Method comparisons</h2>
+          <p>Compare PolarDiTNormals-H at three steps with three polarization methods and three RGB models. Each value shows mean angular error on the same valid pixels. Lower is better.</p>
+        </div>
+        <div id="compare-sets" class="pills" role="group" aria-label="Choose a comparison"></div>
+        <div class="map-tools">
+          <h3 id="view-name" aria-live="polite"></h3>
+          <span id="zoom-hint">Select a detail to zoom all maps together.</span>
+        </div>
+        <div id="maps" role="group" aria-labelledby="view-name" aria-describedby="zoom-hint"></div>
+        <p class="map-note">We selected one view per dataset where PolarDiTNormals-H has lower mean error than all six baselines. Test-set rankings can differ. SfP-Wild, SfPUEL and SfPSNet use polarization. Marigold V2, MoGe-2 and Metric3D-V2 use RGB.</p>
+      </div>
+    </section>
+
+    <section id="benchmarks" aria-labelledby="bench-title">
+      <div class="wrap">
+        <p class="eyebrow">Benchmarks</p>
+        <div class="heading">
+          <h2 id="bench-title">Inference steps</h2>
+          <p>Each step updates the estimated normal field in pixel space. Within each dataset, PolarDiTNormals-H uses the same weights for all four step counts.</p>
+        </div>
+        <div class="score-panel">
+          <div class="score-controls">
+            <div class="steps" role="group" aria-label="Number of inference steps">
+              <button data-step="1">1 step</button><button data-step="2">2 steps</button><button data-step="3" aria-pressed="true">3 steps</button><button data-step="4">4 steps</button>
+            </div>
+            <span id="latency"></span>
+          </div>
+          <table aria-label="Test metrics for PolarDiTNormals-H">
+            <thead><tr><th>Test set</th><th>Mean error ↓</th><th>Below 11.25° ↑</th></tr></thead>
+            <tbody id="scores" aria-live="polite"></tbody>
+          </table>
+          <p class="footnote">Mean error is measured in degrees. The last column gives the percentage of valid pixels with an error below 11.25°. Latency is per image on SfPUEL at 512 × 512, batch size 1, BF16.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="wrap"><a class="brand" href="#overview"><img src="./assets/mark.svg" alt="" width="29" height="29">PolarDiTNormals</a>
+    <p>Selected results · Northeast Normal University</p>
+    <a href="https://github.com/singobl/PolarDiTNormals">GitHub <svg><use href="#up-right"/></svg></a></div>
+  </footer>
+  <dialog id="explain" aria-labelledby="explain-title">
+    <form method="dialog"><button aria-label="Close"><svg viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></svg></button></form>
+    <p class="eyebrow">Visualization</p>
+    <h2 id="explain-title">Behind the rotation</h2>
+    <p>Each prediction starts from a single viewpoint. For the animation, we use calibrated views and foreground silhouettes to build a fixed proxy surface for each object. We align the predicted normals across views, blend them on that surface and render a camera orbit.</p>
+    <p>The turntable can smooth fine details and approximate hidden surfaces. We use the original single-view predictions for evaluation.</p>
+    <a href="#gallery">Inspect single-view predictions <svg><use href="#arrow"/></svg></a>
+  </dialog>
+</body>
+</html>
